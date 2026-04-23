@@ -1,0 +1,1 @@
+# Package marker for compact MMCore tests.

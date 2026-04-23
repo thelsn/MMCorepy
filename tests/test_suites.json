@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "suites": [
+    {
+      "name": "compact-unit",
+      "description": "Unit coverage for the compact Python MMCore port.",
+      "cwd": ".",
+      "command": [
+        "{python}",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/compact/unit",
+        "-t",
+        ".",
+        "-p",
+        "test_*.py"
+      ],
+      "tags": ["compact", "python", "unit"],
+      "files": [
+        "tests/compact/unit/test_buffer.py",
+        "tests/compact/unit/test_properties.py",
+        "tests/compact/unit/test_configuration.py"
+      ]
+    },
+    {
+      "name": "compact-integration",
+      "description": "Integration coverage for acquisition, callbacks, and lifecycle in the compact Python MMCore port.",
+      "cwd": ".",
+      "command": [
+        "{python}",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/compact/integration",
+        "-t",
+        ".",
+        "-p",
+        "test_*.py"
+      ],
+      "tags": ["compact", "python", "integration"],
+      "files": [
+        "tests/compact/integration/test_acquisition.py",
+        "tests/compact/integration/test_callbacks.py",
+        "tests/compact/integration/test_lifecycle.py"
+      ]
+    },
+    {
+      "name": "compact-limits",
+      "description": "Executable documentation for the compact MMCore limitations relative to the full core surface.",
+      "cwd": ".",
+      "command": [
+        "{python}",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/compact/limits",
+        "-t",
+        ".",
+        "-p",
+        "test_*.py"
+      ],
+      "tags": ["compact", "python", "limits"],
+      "files": [
+        "tests/compact/limits/test_limitations.py",
+        "docs/compact_mmcore.md"
+      ]
+    },
+    {
+      "name": "compact-all",
+      "description": "Run the entire compact Python MMCore test tree.",
+      "cwd": ".",
+      "command": [
+        "{python}",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/compact",
+        "-t",
+        ".",
+        "-p",
+        "test_*.py"
+      ],
+      "tags": ["compact", "python", "all"],
+      "files": [
+        "tests/compact/unit/test_buffer.py",
+        "tests/compact/unit/test_properties.py",
+        "tests/compact/unit/test_configuration.py",
+        "tests/compact/integration/test_acquisition.py",
+        "tests/compact/integration/test_callbacks.py",
+        "tests/compact/integration/test_lifecycle.py",
+        "tests/compact/limits/test_limitations.py"
+      ]
+    },
+    {
+      "name": "super-compact-demo",
+      "description": "Verify the super-compact single-file MMCore demo runs without error.",
+      "cwd": ".",
+      "command": ["{python}", "mmcore_super_compact.py"],
+      "tags": ["super-compact", "python", "demo"],
+      "files": ["mmcore_super_compact.py"]
+    }
+  ]
+}
